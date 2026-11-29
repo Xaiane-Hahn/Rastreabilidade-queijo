@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreabilidade Oficial | Queijo Colonial Amanteigado - Sabor do Campo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Fraunces (Serifada Colonial Elegante) e Plus Jakarta Sans (Leitura Técnica Limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Biblioteca QRCode.js para geração real do QR Code do lote -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Configuração de Cores e Fontes Customizadas no Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FCF9F2',
+                            100: '#F9F4E8',
+                            200: '#EFE6D5',
+                            300: '#E2D3B8',
+                        },
+                        coffee: {
+                            700: '#634028',
+                            800: '#4E311D',
+                            900: '#3B2415',
+                            950: '#26160C',
+                        },
+                        cheese: {
+                            400: '#E5AE44',
+                            500: '#D99B26',
+                            600: '#C88A2E',
+                            700: '#A36D1D',
+                        },
+                        pasture: {
+                            100: '#EBF2E8',
+                            600: '#4A6B3E',
+                            700: '#3A5530',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-100 text-coffee-900 font-sans antialiased selection:bg-cheese-500 selection:text-white">
+
+    <!-- Notificação Toast (Substituto elegante para alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-coffee-900 text-cream-50 px-5 py-3.5 rounded-2xl shadow-xl border border-cheese-600/40 flex items-center gap-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-cheese-400 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Ação realizada com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- Barra Superior Institucional -->
+    <header class="bg-coffee-900 text-cream-100 border-b-4 border-cheese-600 sticky top-0 z-40 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- Ícone Emblema Artesanal -->
+                <div class="w-10 h-10 rounded-full bg-cream-100 border-2 border-cheese-500 flex items-center justify-center text-coffee-900 shadow-inner shrink-0">
+                    <i class="fa-solid fa-cheese text-lg text-cheese-600"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-cheese-400 font-semibold leading-tight">Portal de Rastreabilidade</p>
+                    <h1 class="font-serif text-base sm:text-lg font-bold tracking-tight text-cream-50">Queijaria Sabor do Campo</h1>
+                </div>
+            </div>
+
+            <!-- Selo S.I.E. RS no Topo -->
+            <div class="flex items-center gap-2 bg-white text-coffee-950 px-3 py-1.5 rounded-full border-2 border-coffee-950 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-pasture-600 animate-pulse"></span>
+                <span class="text-xs font-extrabold tracking-tight">S.I.E. RS 00000000</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+
+        <!-- HERO SECTION: Identificação do Produto & Selo de Autenticidade -->
+        <section class="bg-cream-50 rounded-3xl border-2 border-cream-300 shadow-sm overflow-hidden">
+            <!-- Faixa de Verificação Positiva -->
+            <div class="bg-pasture-600 text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-cream-100"></i>
+                    <span><strong>Produto Autêntico & Rastreável</strong> — Inspeção Sanitária Oficial S.I.E. RS Nº 00000000</span>
+                </div>
+                <span class="bg-pasture-700 px-2.5 py-0.5 rounded-full text-xs">Indústria Brasileira</span>
+            </div>
+
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Informações Principais do Produto -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-200 text-coffee-800 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-location-dot text-cheese-600"></i>
+                        Origem: Erechim - Rio Grande do Sul
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-coffee-900 leading-tight">
+                        Queijo Colonial <span class="text-cheese-600">Amanteigado</span>
+                    </h2>
+
+                    <p class="text-coffee-800 text-sm sm:text-base leading-relaxed">
+                        Produzido artesanalmente na <strong>Linha do Campo, Erechim - RS</strong>, seguindo a tradição colonial gaúcha com leite cru selecionado, maturação controlada e textura macia e amanteigada inconfundível.
+                    </p>
+
+                    <!-- Botões de Ação Rápida -->
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="openModal('modal-laudo')" class="inline-flex items-center gap-2 bg-coffee-900 hover:bg-coffee-800 text-cream-50 font-semibold text-sm px-5 py-3 rounded-xl transition shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-file-medical text-cheese-400"></i>
+                            <span>Laudo Microbiológico (<span class="lote-dinamico">L 01/26</span>)</span>
+                        </button>
+                        <button onclick="openModal('modal-qrcode')" class="inline-flex items-center gap-2 bg-cream-200 hover:bg-cream-300 text-coffee-900 font-semibold text-sm px-5 py-3 rounded-xl border border-cream-300 transition cursor-pointer">
+                            <i class="fa-solid fa-qrcode text-coffee-800"></i>
+                            <span>QR Code do Rótulo</span>
+                        </button>
+                        <a href="#secao-sac" class="inline-flex items-center gap-2 bg-pasture-600 hover:bg-pasture-700 text-white font-semibold text-sm px-5 py-3 rounded-xl transition shadow-sm">
+                            <i class="fa-solid fa-headset text-cream-100"></i>
+                            <span>SAC / Reclamações</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Selo Visual Estilo Rótulo -->
+                <div class="lg:col-span-4 flex justify-center">
+                    <div class="w-56 h-56 rounded-full bg-cream-200 border-8 border-coffee-900 shadow-lg flex flex-col items-center justify-between p-4 text-center relative">
+                        <div class="w-full bg-coffee-900 text-cream-100 text-[10px] font-serif font-bold tracking-widest uppercase py-1 rounded-full">
+                            Queijo Colonial
+                        </div>
+                        
+                        <div class="my-auto space-y-1">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-cheese-500/20 flex items-center justify-center text-coffee-900">
+                                <i class="fa-solid fa-cow text-2xl text-coffee-800"></i>
+                            </div>
+                            <p class="font-serif font-extrabold text-coffee-900 text-sm">AMANTEIGADO</p>
+                            <!-- Selo Branco Fiel ao Rótulo -->
+                            <div class="bg-white border-2 border-coffee-950 rounded-full px-3 py-1 inline-block shadow-sm">
+                                <p class="text-[8px] font-black tracking-tighter text-coffee-950 leading-none">INSPECIONADO</p>
+                                <p class="text-[10px] font-black text-coffee-950 leading-tight">S.I.E. RS</p>
+                                <p class="text-[8px] font-bold text-coffee-950 leading-none">00000000</p>
+                            </div>
+                        </div>
+
+                        <div class="text-[10px] font-bold text-coffee-800">
+                            Lote Ativo: <span class="lote-dinamico text-coffee-950 underline">L 01/26</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONSULTA INTERATIVA DE LOTE E DADOS DE EMBALAGEM -->
+        <section class="bg-cream-50 rounded-3xl border-2 border-cream-300 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cream-200 pb-5">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-coffee-900 flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass text-cheese-600"></i>
+                        Identificação do Lote
+                    </h3>
+                    <p class="text-sm text-coffee-700 mt-1">Confira as datas impressas na borda inferior do rótulo ou consulte outro lote.</p>
+                </div>
+
+                <!-- Formulário de Busca de Lote -->
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative">
+                        <input type="text" id="input-lote" placeholder="Ex: L 01/26" value="L 01/26"
+                            class="w-full sm:w-44 bg-white border-2 border-cream-300 focus:border-cheese-600 rounded-xl px-4 py-2.5 text-sm font-bold text-coffee-900 uppercase outline-none">
+                    </div>
+                    <button onclick="buscarLote()" class="bg-cheese-600 hover:bg-cheese-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer shadow-sm">
+                        Consultar Lote
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exemplos Clicáveis de Lotes -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-semibold text-coffee-700">Lotes disponíveis para consulta rápida:</span>
+                <button onclick="selecionarLote('L 01/26')" id="btn-lote-L0126" class="lote-chip px-3 py-1.5 rounded-full font-bold bg-coffee-900 text-cream-50 transition cursor-pointer">
+                    L 01/26 (Padrão Rótulo)
+                </button>
+                <button onclick="selecionarLote('L 02/26')" id="btn-lote-L0226" class="lote-chip px-3 py-1.5 rounded-full font-bold bg-cream-200 text-coffee-800 hover:bg-cream-300 transition cursor-pointer">
+                    L 02/26
+                </button>
+                <button onclick="selecionarLote('L 03/26')" id="btn-lote-L0326" class="lote-chip px-3 py-1.5 rounded-full font-bold bg-cream-200 text-coffee-800 hover:bg-cream-300 transition cursor-pointer">
+                    L 03/26
+                </button>
+            </div>
+
+            <!-- Cards de Dados do Lote Selecionado -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300">
+                    <span class="text-xs font-bold uppercase tracking-wider text-coffee-700">Lote de Produção</span>
+                    <p id="dado-lote" class="font-serif text-2xl font-extrabold text-coffee-900 mt-1">L 01/26</p>
+                    <span id="dado-status" class="inline-flex items-center gap-1.5 text-xs font-semibold text-pasture-700 bg-pasture-100 px-2.5 py-0.5 rounded-full mt-2">
+                        <i class="fa-solid fa-check"></i> Aprovado S.I.E. RS
+                    </span>
+                </div>
+
+                <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300">
+                    <span class="text-xs font-bold uppercase tracking-wider text-coffee-700">Data de Fabricação (FAB)</span>
+                    <p id="dado-fab" class="font-serif text-2xl font-extrabold text-coffee-900 mt-1">11/2026</p>
+                    <span class="text-xs text-coffee-700 block mt-2">Produção artesanal local</span>
+                </div>
+
+                <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300">
+                    <span class="text-xs font-bold uppercase tracking-wider text-coffee-700">Data de Validade (VAL)</span>
+                    <p id="dado-val" class="font-serif text-2xl font-extrabold text-cheese-700 mt-1">01/2027</p>
+                    <span class="text-xs text-coffee-700 block mt-2">60 dias sob refrigeração</span>
+                </div>
+
+                <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300">
+                    <span class="text-xs font-bold uppercase tracking-wider text-coffee-700">Peso da Embalagem (Tara)</span>
+                    <p class="font-serif text-2xl font-extrabold text-coffee-900 mt-1">10g</p>
+                    <span class="text-[11px] font-bold text-coffee-800 block mt-2 uppercase">Peso líquido: pesar na presença do consumidor</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LINHA DO TEMPO DE RASTREABILIDADE: DO CAMPO À MESA (5 ETAPAS AUDITADAS) -->
+        <section class="bg-cream-50 rounded-3xl border-2 border-cream-300 p-6 sm:p-8 shadow-sm">
+            <!-- Cabeçalho da Seção -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-7">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-pasture-700">
+                        HISTÓRICO DE PRODUÇÃO • <span class="lote-header-dinamico">LOTE 01/26</span>
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-coffee-950 mt-1">
+                        Linha do Tempo: Do Campo à Mesa
+                    </h3>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-coffee-700 md:text-right">
+                    Rastreio integral em 5 etapas auditadas
+                </p>
+            </div>
+
+            <!-- Grid Horizontal de 5 Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                
+                <!-- Card 01 -->
+                <div class="bg-white rounded-2xl border border-cream-300/90 p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-pasture-100 text-pasture-700 font-bold text-xs flex items-center justify-center">
+                                01
+                            </span>
+                            <!-- Ícone Garrafa de Leite -->
+                            <svg class="w-5 h-5 text-pasture-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 2h6"/>
+                                <path d="M10 2v3.5L7.5 8.5A2 2 0 0 0 7 9.8V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9.8a2 2 0 0 0-.5-1.3L14 5.5V2"/>
+                                <path d="M7 14h10"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-[15px] font-bold text-coffee-950 leading-snug mb-2.5">
+                            Ordenha e Seleção de Leite Cru
+                        </h4>
+                        <p class="text-xs text-coffee-800 leading-relaxed">
+                            Coleta fresca e seleção rigorosa de leite cru na propriedade rural em <strong class="font-bold text-coffee-950">Linha do Campo (Erechim – RS)</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-3 mt-5 border-t border-cream-200">
+                        <span class="text-[11px] font-bold text-pasture-700 block">
+                            Origem Rural Verificada
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 02 -->
+                <div class="bg-white rounded-2xl border border-cream-300/90 p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100/80 text-cheese-700 font-bold text-xs flex items-center justify-center">
+                                02
+                            </span>
+                            <!-- Ícone Chapéu de Chef Dourado -->
+                            <svg class="w-5 h-5 text-cheese-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+                                <line x1="6" y1="17" x2="18" y2="17"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-[15px] font-bold text-coffee-950 leading-snug mb-2.5">
+                            Coagulação e Elaboração Artesanal
+                        </h4>
+                        <p class="text-xs text-coffee-800 leading-relaxed">
+                            Receita tradicional com apenas 3 ingredientes puros: <strong class="font-bold text-coffee-950">leite cru, sal e coagulante líquido</strong>, garantindo textura amanteigada.
+                        </p>
+                    </div>
+                    <div class="pt-3 mt-5 border-t border-cream-200">
+                        <span class="text-[11px] font-bold text-cheese-600 block">
+                            Processo Artesanal
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 03 -->
+                <div class="bg-white rounded-2xl border border-cream-300/90 p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-pasture-100 text-pasture-700 font-bold text-xs flex items-center justify-center">
+                                03
+                            </span>
+                            <!-- Ícone Prancheta com Check -->
+                            <svg class="w-5 h-5 text-pasture-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                <path d="m9 14 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-[15px] font-bold text-coffee-950 leading-snug mb-2.5">
+                            Controle de Qualidade S.I.E. RS
+                        </h4>
+                        <p class="text-xs text-coffee-800 leading-relaxed">
+                            Análise físico-química, sanitária e liberação sob supervisão do Serviço de Inspeção Estadual (<strong class="font-bold text-coffee-950">S.I.E. RS 00000000</strong>).
+                        </p>
+                    </div>
+                    <div class="pt-3 mt-5 border-t border-cream-200">
+                        <span class="text-[11px] font-bold text-pasture-700 block">
+                            Aprovado na Inspeção
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 04 -->
+                <div class="bg-white rounded-2xl border border-cream-300/90 p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100/80 text-cheese-700 font-bold text-xs flex items-center justify-center">
+                                04
+                            </span>
+                            <!-- Ícone Etiqueta Dourada -->
+                            <svg class="w-5 h-5 text-cheese-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/>
+                                <path d="M7 7h.01"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-[15px] font-bold text-coffee-950 leading-snug mb-2.5">
+                            Embalagem e Rotulagem
+                        </h4>
+                        <p class="text-xs text-coffee-800 leading-relaxed">
+                            Pesagem da peça de <strong class="font-bold text-coffee-950">1 Kg</strong>, selagem protetora e identificação oficial do <strong id="etapa4-lote-texto" class="font-bold text-coffee-950">Lote 01/26</strong> em <strong id="etapa4-data-embalagem" class="font-bold text-coffee-950">18/11/2026</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-3 mt-5 border-t border-cream-200">
+                        <span class="text-[11px] font-bold text-cheese-600 block">
+                            Etiquetagem Rastreada
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 05 -->
+                <div class="bg-white rounded-2xl border border-cream-300/90 p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 font-bold text-xs flex items-center justify-center">
+                                05
+                            </span>
+                            <!-- Ícone Floco de Neve + Termômetro Azul -->
+                            <div class="flex items-center gap-0.5 text-sky-700">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="2" y1="12" x2="22" y2="12"/>
+                                    <line x1="12" y1="2" x2="12" y2="22"/>
+                                    <path d="m20 16-4-4 4-4"/>
+                                    <path d="m4 8 4 4-4 4"/>
+                                    <path d="m16 4-4 4-4-4"/>
+                                    <path d="m8 20 4-4 4 4"/>
+                                </svg>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="font-serif text-[15px] font-bold text-coffee-950 leading-snug mb-2.5">
+                            Cadeia de Frio Controlada
+                        </h4>
+                        <p class="text-xs text-coffee-800 leading-relaxed">
+                            Armazenamento e transporte refrigerado rigorosamente entre <strong class="font-bold text-coffee-950">1°C e 10°C</strong> até chegar à mesa do consumidor.
+                        </p>
+                    </div>
+                    <div class="pt-3 mt-5 border-t border-cream-200">
+                        <span class="text-[11px] font-bold text-sky-700 block">
+                            Temp. Ideal: 1°C a 10°C
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GRID: TABELA NUTRICIONAL + INGREDIENTES, ALERGÊNICOS E CONSERVAÇÃO -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Coluna Esquerda: Tabela Nutricional Completa (Fiel ao Rótulo) -->
+            <div class="lg:col-span-6 bg-cream-50 rounded-3xl border-2 border-cream-300 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-serif text-2xl font-bold text-coffee-900">Informação Nutricional</h3>
+                        <i class="fa-solid fa-apple-whole text-cheese-600 text-xl"></i>
+                    </div>
+
+                    <!-- Caixa Oficial da Tabela Nutricional -->
+                    <div class="bg-white rounded-2xl border-2 border-coffee-950 overflow-hidden text-coffee-950">
+                        <div class="bg-coffee-950 text-white px-4 py-2 text-center font-bold tracking-wide text-sm uppercase">
+                            Informação Nutricional
+                        </div>
+                        <div class="px-4 py-2.5 border-b-2 border-coffee-950 text-xs sm:text-sm font-medium bg-cream-50">
+                            <p>Porções por embalagem: <strong>33</strong></p>
+                            <p>Porção: <strong>30 g (1 fatia)</strong></p>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="border-b-2 border-coffee-950 bg-cream-100 font-bold">
+                                        <th class="py-2 px-3">Nutriente</th>
+                                        <th class="py-2 px-2 text-center">100 g</th>
+                                        <th class="py-2 px-2 text-center">30 g</th>
+                                        <th class="py-2 px-3 text-center">% VD (*)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-coffee-900/20">
+                                    <tr class="font-semibold">
+                                        <td class="py-2 px-3">Valor energético (kcal)</td>
+                                        <td class="py-2 px-2 text-center">52</td>
+                                        <td class="py-2 px-2 text-center">15</td>
+                                        <td class="py-2 px-3 text-center">1%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-3 font-semibold">Carboidratos (g)</td>
+                                        <td class="py-2 px-2 text-center">5</td>
+                                        <td class="py-2 px-2 text-center">1</td>
+                                        <td class="py-2 px-3 text-center">0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 pl-6 pr-3 text-coffee-800">Açúcares totais (g)</td>
+                                        <td class="py-1.5 px-2 text-center">5</td>
+                                        <td class="py-1.5 px-2 text-center">1</td>
+                                        <td class="py-1.5 px-3 text-center">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 pl-8 pr-3 text-coffee-800">Açúcares adicionados (g)</td>
+                                        <td class="py-1.5 px-2 text-center">0</td>
+                                        <td class="py-1.5 px-2 text-center">0</td>
+                                        <td class="py-1.5 px-3 text-center">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-3 font-semibold">Proteínas (g)</td>
+                                        <td class="py-2 px-2 text-center">3</td>
+                                        <td class="py-2 px-2 text-center">1</td>
+                                        <td class="py-2 px-3 text-center">1%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-3 font-semibold">Gorduras totais (g)</td>
+                                        <td class="py-2 px-2 text-center">2</td>
+                                        <td class="py-2 px-2 text-center">1</td>
+                                        <td class="py-2 px-3 text-center">1%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 pl-6 pr-3 text-coffee-800">Gorduras saturadas (g)</td>
+                                        <td class="py-1.5 px-2 text-center">1</td>
+                                        <td class="py-1.5 px-2 text-center">0</td>
+                                        <td class="py-1.5 px-3 text-center">2%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 pl-6 pr-3 text-coffee-800">Gorduras <em>trans</em> (g)</td>
+                                        <td class="py-1.5 px-2 text-center">0</td>
+                                        <td class="py-1.5 px-2 text-center">0</td>
+                                        <td class="py-1.5 px-3 text-center">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-3 font-semibold">Fibra alimentar (g)</td>
+                                        <td class="py-2 px-2 text-center">0</td>
+                                        <td class="py-2 px-2 text-center">0</td>
+                                        <td class="py-2 px-3 text-center">0%</td>
+                                    </tr>
+                                    <tr class="font-semibold bg-cream-50/70">
+                                        <td class="py-2 px-3">Sódio (mg)</td>
+                                        <td class="py-2 px-2 text-center">421</td>
+                                        <td class="py-2 px-2 text-center">126</td>
+                                        <td class="py-2 px-3 text-center">5%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="px-4 py-2 border-t-2 border-coffee-950 text-[11px] bg-cream-50 text-coffee-900">
+                            (*) Percentual de valores diários fornecidos pela porção.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Ingredientes, Alergênicos, Conservação e Pesagem -->
+            <div class="lg:col-span-6 space-y-6">
+                
+                <!-- Card Ingredientes & Alergênicos -->
+                <div class="bg-cream-50 rounded-3xl border-2 border-cream-300 p-6 sm:p-7 shadow-sm space-y-5">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-coffee-900 flex items-center gap-2">
+                            <i class="fa-solid fa-seedling text-pasture-600"></i>
+                            Ingredientes
+                        </h3>
+                        <p class="mt-2 text-coffee-900 bg-cream-100 px-4 py-3 rounded-xl border border-cream-300 font-medium text-sm sm:text-base">
+                            Leite cru, cloreto de sódio (sal) e coalho.
+                        </p>
+                    </div>
+
+                    <!-- Alerta de Alergênicos (Destaque Legal Obrigatório) -->
+                    <div class="bg-amber-50 border-2 border-cheese-600 rounded-2xl p-4 space-y-2">
+                        <div class="flex items-center gap-2 text-coffee-950 font-extrabold text-sm uppercase">
+                            <i class="fa-solid fa-triangle-exclamation text-cheese-600 text-base"></i>
+                            <span>Informação sobre Alergênicos</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-extrabold text-coffee-950 leading-relaxed tracking-tight">
+                            ALÉRGICOS: CONTÉM LEITE E DERIVADOS.<br>
+                            CONTÉM LACTOSE.<br>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 bg-pasture-600 text-white rounded-md text-xs">NÃO CONTÉM GLÚTEN.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Conservação & Instruções de Venda -->
+                <div class="bg-cream-50 rounded-3xl border-2 border-cream-300 p-6 sm:p-7 shadow-sm space-y-4">
+                    <h3 class="font-serif text-xl font-bold text-coffee-900 flex items-center gap-2">
+                        <i class="fa-solid fa-snowflake text-sky-700"></i>
+                        Conservação e Armazenamento
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-cream-100 p-3.5 rounded-xl border border-cream-300">
+                            <span class="text-xs font-bold text-coffee-700 uppercase">Temperatura Ideal</span>
+                            <p class="font-bold text-coffee-950 text-base mt-0.5">1 °C a 10 °C</p>
+                            <p class="text-xs text-coffee-700">Manter sempre resfriado</p>
+                        </div>
+                        <div class="bg-cream-100 p-3.5 rounded-xl border border-cream-300">
+                            <span class="text-xs font-bold text-coffee-700 uppercase">Após Aberto</span>
+                            <p class="font-bold text-coffee-950 text-base mt-0.5">Até 10 dias</p>
+                            <p class="text-xs text-coffee-700">Validade fechada: 60 dias da FAB</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-coffee-900 text-cream-100 rounded-2xl p-4 text-xs sm:text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-scale-balanced text-cheese-400 text-lg mt-0.5"></i>
+                        <div>
+                            <p class="font-bold text-cheese-400 uppercase">Aviso Legal de Pesagem</p>
+                            <p class="mt-0.5"><strong>DEVE SER PESADO NA PRESENÇA DO CONSUMIDOR.</strong> Peso da embalagem (tara) descontado: <strong>10g</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DADOS OFICIAIS DO FABRICANTE (EXATOS DO RÓTULO) -->
+        <section class="bg-coffee-900 text-cream-100 rounded-3xl p-6 sm:p-8 shadow-md border-2 border-coffee-800">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-cheese-400">Fabricante Registrado</span>
+                    <h3 class="font-serif text-2xl font-bold text-white">Queijaria Sabor do Campo Ltda</h3>
+                    <div class="space-y-1 text-sm text-cream-200 pt-1">
+                        <p><i class="fa-solid fa-map-pin w-5 text-cheese-400"></i> <strong>Endereço:</strong> Linha do Campo, s/nº - Erechim - RS</p>
+                        <p><i class="fa-solid fa-building w-5 text-cheese-400"></i> <strong>CNPJ:</strong> 00.000.000/0001-00 • <strong>INDÚSTRIA BRASILEIRA</strong></p>
+                        <p><i class="fa-solid fa-certificate w-5 text-cheese-400"></i> <strong>Serviço de Inspeção Estadual:</strong> Inspecionado S.I.E. RS — Nº 00000000</p>
+                    </div>
+                </div>
+
+                <!-- Selo Oficial Brasonado -->
+                <div class="shrink-0 flex flex-col items-center justify-center bg-white text-coffee-950 rounded-full w-32 h-32 border-4 border-cheese-500 shadow-lg mx-auto md:mx-0">
+                    <span class="text-[10px] font-black tracking-wider uppercase">Inspecionado</span>
+                    <span class="text-base font-black border-y-2 border-coffee-950 my-1 px-2">S.I.E. RS</span>
+                    <span class="text-xs font-extrabold tracking-widest">00000000</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SAC: SERVIÇO DE ATENDIMENTO AO CONSUMIDOR & REGISTRO DE RECLAMAÇÕES -->
+        <section id="secao-sac" class="bg-cream-50 rounded-3xl border-2 border-cream-300 p-6 sm:p-8 shadow-sm space-y-6 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-cream-200 pb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-pasture-700">
+                        COMPROMISSO COM O CONSUMIDOR
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-coffee-950 mt-1 flex items-center gap-2.5">
+                        <i class="fa-solid fa-headset text-cheese-600"></i>
+                        SAC &amp; Registro de Reclamações
+                    </h3>
+                </div>
+                <p class="text-xs sm:text-sm text-coffee-700 max-w-md md:text-right">
+                    Teve algum problema com a qualidade, embalagem ou conservação do produto? Registre sua manifestação diretamente com nossa equipe técnica.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Coluna Esquerda: Canais Diretos de Atendimento -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-cream-100 rounded-2xl border-2 border-pasture-600/30 p-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-pasture-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-pasture-700">Telefone &amp; WhatsApp Oficial</span>
+                                <p class="font-serif text-xl sm:text-2xl font-extrabold text-coffee-950">(54) 99951-8994</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <a id="btn-whatsapp-direto" href="https://wa.me/5554999518994?text=Ol%C3%A1%2C%20gostaria%20de%20atendimento%20do%20SAC%20da%20Queijaria%20Sabor%20do%20Campo%20referente%20ao%20Queijo%20Colonial%20Amanteigado%20(Lote%20L%2001%2F26)." target="_blank" rel="noopener noreferrer"
+                                class="flex-1 inline-flex items-center justify-center gap-2 bg-pasture-600 hover:bg-pasture-700 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Chamar no WhatsApp</span>
+                            </a>
+                            <button type="button" onclick="copiarTelefoneSAC()"
+                                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-200 text-coffee-900 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl border border-cream-300 transition cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copiar Nº</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Informações Complementares de Atendimento -->
+                    <div class="bg-cream-100 rounded-2xl border border-cream-300 p-5 space-y-3.5 text-xs sm:text-sm">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-regular fa-clock text-cheese-600 text-base mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-coffee-950">Horário de Atendimento</p>
+                                <p class="text-coffee-800">Segunda a Sexta: <strong>08h às 18h</strong></p>
+                                <p class="text-coffee-800">Sábados: <strong>08h às 12h</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-cream-200 pt-3 flex items-start gap-3">
+                            <i class="fa-regular fa-envelope text-cheese-600 text-base mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-coffee-950">E-mail Institucional SAC</p>
+                                <p class="text-coffee-800 break-all">sac@queijariasabordocampo.com.br</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-cream-200 pt-3 flex items-start gap-3">
+                            <i class="fa-solid fa-shield-heart text-pasture-600 text-base mt-0.5"></i>
+                            <div>
+                                <p class="font-bold text-coffee-950">Rastreio por Lote Garantido</p>
+                                <p class="text-coffee-800">Todas as reclamações são vinculadas ao registro sanitário <strong>S.I.E. RS 00000000</strong> para auditoria interna.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulário Interativo de Reclamação / Manifestação -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-cream-300 p-5 sm:p-6 shadow-sm">
+                    <form id="form-sac" onsubmit="registrarReclamacaoSAC(event)" class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                            <h4 class="font-serif text-lg font-bold text-coffee-950">Formulário de Manifestação / Reclamação</h4>
+                            <span class="text-[11px] font-bold bg-cream-200 text-coffee-900 px-2.5 py-1 rounded-full">
+                                Lote: <span class="lote-dinamico">L 01/26</span>
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sac-nome" class="block text-xs font-bold text-coffee-900 uppercase mb-1">Nome Completo *</label>
+                                <input type="text" id="sac-nome" required placeholder="Digite seu nome completo"
+                                    class="w-full bg-cream-50 border border-cream-300 focus:border-cheese-600 rounded-xl px-3.5 py-2.5 text-sm text-coffee-950 outline-none">
+                            </div>
+                            <div>
+                                <label for="sac-telefone" class="block text-xs font-bold text-coffee-900 uppercase mb-1">Seu Telefone / WhatsApp *</label>
+                                <input type="tel" id="sac-telefone" required placeholder="(54) 99999-9999"
+                                    class="w-full bg-cream-50 border border-cream-300 focus:border-cheese-600 rounded-xl px-3.5 py-2.5 text-sm text-coffee-950 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sac-lote" class="block text-xs font-bold text-coffee-900 uppercase mb-1">Lote do Produto *</label>
+                                <input type="text" id="sac-lote" required value="L 01/26"
+                                    class="w-full bg-cream-50 border border-cream-300 focus:border-cheese-600 rounded-xl px-3.5 py-2.5 text-sm font-bold text-coffee-950 uppercase outline-none">
+                            </div>
+                            <div>
+                                <label for="sac-tipo" class="block text-xs font-bold text-coffee-900 uppercase mb-1">Tipo de Manifestação *</label>
+                                <select id="sac-tipo" required
+                                    class="w-full bg-cream-50 border border-cream-300 focus:border-cheese-600 rounded-xl px-3.5 py-2.5 text-sm text-coffee-950 outline-none">
+                                    <option value="Reclamação de Qualidade">Reclamação de Qualidade</option>
+                                    <option value="Embalagem / Rótulo">Embalagem / Rótulo</option>
+                                    <option value="Conservação no Ponto de Venda">Conservação no Ponto de Venda</option>
+                                    <option value="Dúvida / Sugestão">Dúvida / Sugestão</option>
+                                    <option value="Elogio">Elogio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sac-local" class="block text-xs font-bold text-coffee-900 uppercase mb-1">Local / Estabelecimento da Compra (Opcional)</label>
+                            <input type="text" id="sac-local" placeholder="Ex: Mercado Central - Erechim / RS"
+                                class="w-full bg-cream-50 border border-cream-300 focus:border-cheese-600 rounded-xl px-3.5 py-2.5 text-sm text-coffee-950 outline-none">
+                        </div>
+
+                        <div>
+                            <label for="sac-descricao" class="block text-xs font-bold text-coffee-900 uppercase mb-1">Descrição Detalhada da Ocorrência *</label>
+                            <textarea id="sac-descricao" rows="3" required placeholder="Descreva o ocorrido, aspecto do produto, data da compra ou qualquer detalhe importante..."
+                                class="w-full bg-cream-50 border border-cream-300 focus:border-cheese-600 rounded-xl px-3.5 py-2.5 text-sm text-coffee-950 outline-none resize-y"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-coffee-900 hover:bg-coffee-800 text-cream-50 font-bold text-sm py-3.5 px-6 rounded-xl transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane text-cheese-400"></i>
+                            <span>Registrar Manifestação e Gerar Protocolo</span>
+                        </button>
+                    </form>
+
+                    <!-- Card de Confirmação após Envio com Protocolo Único -->
+                    <div id="sac-confirmacao" class="hidden space-y-4">
+                        <div class="bg-pasture-100 border-2 border-pasture-600 rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 text-pasture-700 font-extrabold text-sm">
+                                    <i class="fa-solid fa-circle-check text-lg"></i>
+                                    <span>MANIFESTAÇÃO REGISTRADA COM SUCESSO</span>
+                                </div>
+                                <span id="sac-protocolo-badge" class="bg-coffee-950 text-cheese-400 font-mono font-bold text-xs px-3 py-1 rounded-full">
+                                    #SAC-2026-0000
+                                </span>
+                            </div>
+
+                            <div class="bg-white rounded-xl p-3.5 border border-cream-300 text-xs sm:text-sm space-y-1 text-coffee-900">
+                                <p><strong>Consumidor:</strong> <span id="resumo-sac-nome"></span></p>
+                                <p><strong>Lote Informado:</strong> <span id="resumo-sac-lote" class="font-bold"></span> • <strong>Categoria:</strong> <span id="resumo-sac-tipo"></span></p>
+                                <p id="resumo-sac-local-wrap" class="hidden"><strong>Estabelecimento:</strong> <span id="resumo-sac-local"></span></p>
+                                <p><strong>Relato:</strong> <span id="resumo-sac-descricao" class="text-coffee-800"></span></p>
+                            </div>
+
+                            <p class="text-xs text-coffee-800">
+                                Para agilizar ainda mais a tratativa com nossa equipe de qualidade, envie o protocolo gerado diretamente para nosso WhatsApp oficial:
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                                <a id="btn-enviar-protocolo-wa" href="#" target="_blank" rel="noopener noreferrer"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 bg-pasture-600 hover:bg-pasture-700 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition shadow-sm">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Enviar Protocolo via WhatsApp (54) 99951-8994</span>
+                                </a>
+                                <button type="button" onclick="novoAtendimentoSAC()"
+                                    class="inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-200 text-coffee-900 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl border border-cream-300 transition cursor-pointer">
+                                    <span>Novo Registro</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Botão Flutuante Discreto de WhatsApp SAC -->
+    <a id="btn-whatsapp-flutuante" href="https://wa.me/5554999518994?text=Ol%C3%A1%2C%20preciso%20falar%20com%20o%20SAC%20da%20Queijaria%20Sabor%20do%20Campo%20(Lote%20L%2001%2F26)." target="_blank" rel="noopener noreferrer" aria-label="Atendimento SAC via WhatsApp (54) 99951-8994"
+        class="fixed bottom-5 left-5 z-40 bg-pasture-600 hover:bg-pasture-700 text-white px-4 py-3 rounded-full shadow-lg border-2 border-cream-50 flex items-center gap-2.5 transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span class="text-xs font-bold hidden sm:inline">SAC (54) 99951-8994</span>
+    </a>
+
+    <!-- Rodapé -->
+    <footer class="bg-coffee-950 text-cream-300 py-8 mt-12 border-t border-coffee-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-2.5 text-xs">
+            <p class="font-serif text-sm text-cream-100 font-semibold">Queijaria Sabor do Campo Ltda — Linha do Campo, s/nº - Erechim - RS</p>
+            <p class="text-cheese-400 font-bold">
+                <i class="fa-brands fa-whatsapp mr-1"></i> SAC &amp; Atendimento ao Consumidor: <a href="tel:+5554999518994" class="underline hover:text-white">(54) 99951-8994</a> • sac@queijariasabordocampo.com.br
+            </p>
+            <p class="text-cream-300/80">CNPJ: 00.000.000/0001-00 • Inspecionado S.I.E. RS Nº 00000000 • Sistema de Rastreabilidade Alimentar</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: LAUDO MICROBIOLÓGICO & CERTIFICADO DE ANÁLISE -->
+    <div id="modal-laudo" class="fixed inset-0 z-50 hidden bg-coffee-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cream-50 border-2 border-coffee-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="bg-coffee-900 text-cream-50 px-6 py-4 flex items-center justify-between sticky top-0">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-shield text-cheese-400 text-xl"></i>
+                    <h4 class="font-serif text-lg sm:text-xl font-bold">Certificado de Análise Laboratorial</h4>
+                </div>
+                <button onclick="closeModal('modal-laudo')" class="text-cream-200 hover:text-white p-1.5 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 text-sm">
+                <div class="bg-pasture-100 border border-pasture-600/30 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <p class="text-xs font-bold uppercase text-pasture-700">Status Sanitário do Lote</p>
+                        <p class="font-serif text-lg font-extrabold text-coffee-950">CONFORME / LIBERADO PARA CONSUMO</p>
+                    </div>
+                    <span class="bg-pasture-600 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        Lote: <span class="lote-dinamico">L 01/26</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-cream-100 p-3 rounded-xl border border-cream-300">
+                        <span class="text-coffee-700 block">Registro S.I.E. RS</span>
+                        <strong class="text-coffee-950 text-sm">00000000</strong>
+                    </div>
+                    <div class="bg-cream-100 p-3 rounded-xl border border-cream-300">
+                        <span class="text-coffee-700 block">Fabricação / Validade</span>
+                        <strong id="laudo-datas" class="text-coffee-950 text-sm">11/2026 a 01/2027</strong>
+                    </div>
+                    <div class="bg-cream-100 p-3 rounded-xl border border-cream-300 col-span-2 sm:col-span-1">
+                        <span class="text-coffee-700 block">Boletim Nº</span>
+                        <strong id="laudo-boletim" class="text-coffee-950 text-sm">LAB-2026-0118</strong>
+                    </div>
+                </div>
+
+                <!-- Tabela de Análises -->
+                <div class="border border-cream-300 rounded-2xl overflow-hidden bg-white">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-cream-200 text-coffee-950 font-bold">
+                            <tr>
+                                <th class="py-2.5 px-4">Parâmetro Analisado</th>
+                                <th class="py-2.5 px-3">Resultado</th>
+                                <th class="py-2.5 px-4 text-right">Parecer</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-cream-200">
+                            <tr>
+                                <td class="py-2.5 px-4 font-medium"><em>Salmonella</em> spp. (em 25g)</td>
+                                <td class="py-2.5 px-3">Ausência</td>
+                                <td class="py-2.5 px-4 text-right font-bold text-pasture-600">Aprovado</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-medium"><em>Listeria monocytogenes</em> (em 25g)</td>
+                                <td class="py-2.5 px-3">Ausência</td>
+                                <td class="py-2.5 px-4 text-right font-bold text-pasture-600">Aprovado</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-medium">Estafilococos Coagulase Positiva</td>
+                                <td class="py-2.5 px-3">&lt; 1,0 x 10² UFC/g</td>
+                                <td class="py-2.5 px-4 text-right font-bold text-pasture-600">Aprovado</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-medium"><em>Escherichia coli</em></td>
+                                <td class="py-2.5 px-3">&lt; 10 UFC/g</td>
+                                <td class="py-2.5 px-4 text-right font-bold text-pasture-600">Aprovado</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-medium">Resíduos de Antimicrobianos</td>
+                                <td class="py-2.5 px-3">Negativo</td>
+                                <td class="py-2.5 px-4 text-right font-bold text-pasture-600">Aprovado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <p class="text-xs text-coffee-700">Responsável Técnico: Controle de Qualidade — Queijaria Sabor do Campo Ltda (Erechim - RS)</p>
+                    <button onclick="closeModal('modal-laudo')" class="bg-coffee-900 text-cream-50 px-5 py-2.5 rounded-xl font-bold text-xs cursor-pointer">
+                        Fechar Laudo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GERADOR DE QR CODE PARA IMPRESSÃO NO RÓTULO -->
+    <div id="modal-qrcode" class="fixed inset-0 z-50 hidden bg-coffee-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cream-50 border-2 border-coffee-900 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="bg-coffee-900 text-cream-50 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode text-cheese-400 text-lg"></i>
+                    <h4 class="font-serif text-lg font-bold">QR Code de Rastreabilidade</h4>
+                </div>
+                <button onclick="closeModal('modal-qrcode')" class="text-cream-200 hover:text-white p-1.5 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 text-center space-y-4">
+                <p class="text-xs sm:text-sm text-coffee-800">
+                    Escaneie ou baixe este QR Code para inserir no contra-rótulo da embalagem do lote <strong class="lote-dinamico">L 01/26</strong>.
+                </p>
+
+                <!-- Container do QR Code -->
+                <div class="bg-white p-5 rounded-2xl border-2 border-coffee-900 inline-flex flex-col items-center shadow-inner">
+                    <div id="qrcode-canvas" class="p-1"></div>
+                    <span class="mt-2 text-[11px] font-extrabold tracking-wider text-coffee-950 uppercase">
+                        RASTREABILIDADE • <span class="lote-dinamico">L 01/26</span>
+                    </span>
+                </div>
+
+                <!-- Link de Rastreio Copiável -->
+                <div class="bg-cream-100 border border-cream-300 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <input type="text" id="qr-url-input" readonly value="https://sabordocampo.com.br/rastreio?lote=L01-26"
+                        class="bg-transparent text-xs text-coffee-800 font-medium w-full outline-none">
+                    <button onclick="copiarLinkRastreio()" class="bg-coffee-900 hover:bg-coffee-800 text-cream-50 text-xs font-bold px-3 py-1.5 rounded-lg shrink-0 cursor-pointer">
+                        Copiar
+                    </button>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button onclick="baixarQRCode()" class="flex-1 bg-cheese-600 hover:bg-cheese-700 text-white font-bold text-xs py-3 rounded-xl transition cursor-pointer">
+                        <i class="fa-solid fa-download mr-1"></i> Baixar PNG para Rótulo
+                    </button>
+                    <button onclick="closeModal('modal-qrcode')" class="px-4 bg-cream-200 hover:bg-cream-300 text-coffee-900 font-bold text-xs py-3 rounded-xl transition cursor-pointer">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript de Interatividade, Simulador de Lotes e QR Code -->
+    <script>
+        // Banco de dados simulado dos lotes da Queijaria Sabor do Campo Ltda
+        const lotesDB = {
+            'L 01/26': {
+                lote: 'L 01/26',
+                loteExtenso: 'LOTE 01/26',
+                loteTitulo: 'Lote 01/26',
+                dataEmbalagem: '18/11/2026',
+                fab: '11/2026',
+                val: '01/2027',
+                boletim: 'LAB-2026-0118',
+                status: 'Aprovado S.I.E. RS'
+            },
+            'L 02/26': {
+                lote: 'L 02/26',
+                loteExtenso: 'LOTE 02/26',
+                loteTitulo: 'Lote 02/26',
+                dataEmbalagem: '24/11/2026',
+                fab: '11/2026',
+                val: '01/2027',
+                boletim: 'LAB-2026-0142',
+                status: 'Aprovado S.I.E. RS'
+            },
+            'L 03/26': {
+                lote: 'L 03/26',
+                loteExtenso: 'LOTE 03/26',
+                loteTitulo: 'Lote 03/26',
+                dataEmbalagem: '05/12/2026',
+                fab: '12/2026',
+                val: '02/2027',
+                boletim: 'LAB-2026-0169',
+                status: 'Aprovado S.I.E. RS'
+            }
+        };
+
+        let loteAtual = 'L 01/26';
+        let qrCodeInstance = null;
+
+        // Inicialização ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            // Verifica se existe parâmetro ?lote= na URL (caso acessado via QR Code)
+            const params = new URLSearchParams(window.location.search);
+            const loteUrl = params.get('lote');
+            if (loteUrl) {
+                const formatado = loteUrl.toUpperCase().replace('-', '/');
+                if (lotesDB[formatado]) {
+                    selecionarLote(formatado, false);
+                }
+            }
+            gerarQRCode(loteAtual);
+        });
+
+        // Exibe notificação Toast suave
+        function mostrarToast(mensagem, tipo = 'sucesso') {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = mensagem;
+            if (tipo === 'aviso') {
+                iconEl.className = 'fa-solid fa-circle-info text-cheese-400 text-lg';
+            } else {
+                iconEl.className = 'fa-solid fa-circle-check text-cheese-400 text-lg';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // Atualiza interface com os dados do lote escolhido
+        function selecionarLote(codigoLote, notificar = true) {
+            const dados = lotesDB[codigoLote];
+            if (!dados) return;
+
+            loteAtual = codigoLote;
+            document.getElementById('input-lote').value = dados.lote;
+
+            // Atualiza todos os textos dinâmicos do código do lote
+            document.querySelectorAll('.lote-dinamico').forEach(el => {
+                el.textContent = dados.lote;
+            });
+
+            // Atualiza o cabeçalho e o card 04 da Linha do Tempo
+            document.querySelectorAll('.lote-header-dinamico').forEach(el => {
+                el.textContent = dados.loteExtenso;
+            });
+            const etapa4LoteEl = document.getElementById('etapa4-lote-texto');
+            const etapa4DataEl = document.getElementById('etapa4-data-embalagem');
+            if (etapa4LoteEl) etapa4LoteEl.textContent = dados.loteTitulo;
+            if (etapa4DataEl) etapa4DataEl.textContent = dados.dataEmbalagem;
+
+            // Atualiza os cards principais
+            document.getElementById('dado-lote').textContent = dados.lote;
+            document.getElementById('dado-fab').textContent = dados.fab;
+            document.getElementById('dado-val').textContent = dados.val;
+            document.getElementById('dado-status').innerHTML = `<i class="fa-solid fa-check"></i> ${dados.status}`;
+
+            // Atualiza detalhes do laudo
+            document.getElementById('laudo-datas').textContent = `${dados.fab} a ${dados.val}`;
+            document.getElementById('laudo-boletim').textContent = dados.boletim;
+
+            // Atualiza estilo visual dos botões de exemplo
+            document.querySelectorAll('.lote-chip').forEach(btn => {
+                btn.classList.remove('bg-coffee-900', 'text-cream-50');
+                btn.classList.add('bg-cream-200', 'text-coffee-800');
+            });
+            const idBtn = 'btn-lote-' + dados.lote.replace(/[^A-Z0-9]/g, '');
+            const btnAtivo = document.getElementById(idBtn);
+            if (btnAtivo) {
+                btnAtivo.classList.remove('bg-cream-200', 'text-coffee-800');
+                btnAtivo.classList.add('bg-coffee-900', 'text-cream-50');
+            }
+
+            // Atualiza QR Code
+            gerarQRCode(dados.lote);
+
+            // Sincroniza o lote nos campos e links do SAC
+            const inputSacLote = document.getElementById('sac-lote');
+            if (inputSacLote) inputSacLote.value = dados.lote;
+            atualizarLinksWhatsAppSAC(dados.lote);
+
+            if (notificar) {
+                mostrarToast(`Rastreabilidade atualizada para o lote ${dados.lote}`);
+            }
+        }
+
+        // Busca digitada no campo de texto
+        function buscarLote() {
+            const rawInput = document.getElementById('input-lote').value.trim().toUpperCase();
+            if (!rawInput) {
+                mostrarToast('Digite um número de lote válido (ex: L 01/26).', 'aviso');
+                return;
+            }
+
+            // Normaliza entradas como "L01/26" ou "01/26" para "L 01/26"
+            let normalizado = rawInput;
+            if (/^\d{2}\/\d{2}$/.test(normalizado)) {
+                normalizado = 'L ' + normalizado;
+            } else if (/^L\d{2}\/\d{2}$/.test(normalizado)) {
+                normalizado = normalizado.replace(/^L/, 'L ');
+            }
+
+            if (lotesDB[normalizado]) {
+                selecionarLote(normalizado, true);
+            } else {
+                const codigoNumerico = normalizado.replace(/^L\s*/, '');
+                // Caso o usuário digite um lote customizado, gera consulta dinâmica
+                lotesDB[normalizado] = {
+                    lote: normalizado,
+                    loteExtenso: `LOTE ${codigoNumerico}`,
+                    loteTitulo: `Lote ${codigoNumerico}`,
+                    dataEmbalagem: '18/11/2026',
+                    fab: '11/2026',
+                    val: '01/2027',
+                    boletim: 'LAB-2026-0199',
+                    status: 'Aprovado S.I.E. RS'
+                };
+                selecionarLote(normalizado, true);
+            }
+        }
+
+        // Permite pressionar Enter no campo de busca de lote
+        document.getElementById('input-lote').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                buscarLote();
+            }
+        });
+
+        // Controle de Modais
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Fecha modal ao clicar fora da caixa
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-laudo') closeModal('modal-laudo');
+            if (e.target.id === 'modal-qrcode') closeModal('modal-qrcode');
+        });
+
+        // Geração do QR Code real usando QRCode.js
+        function gerarQRCode(lote) {
+            const container = document.getElementById('qrcode-canvas');
+            container.innerHTML = '';
+            const slugLote = encodeURIComponent(lote);
+            const urlRastreio = `https://sabordocampo.com.br/rastreio?lote=${slugLote}`;
+            
+            document.getElementById('qr-url-input').value = urlRastreio;
+
+            try {
+                qrCodeInstance = new QRCode(container, {
+                    text: urlRastreio,
+                    width: 170,
+                    height: 170,
+                    colorDark: '#26160C',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (err) {
+                console.error('Erro ao gerar QR Code:', err);
+            }
+        }
+
+        // Copiar link utilizando execCommand (compatível com iframes)
+        function copiarLinkRastreio() {
+            const input = document.getElementById('qr-url-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                mostrarToast('Link de rastreabilidade copiado!');
+            } catch (err) {
+                mostrarToast('Não foi possível copiar automaticamente.', 'aviso');
+            }
+        }
+
+        // Download da imagem PNG do QR Code para gráfica/rótulo
+        function baixarQRCode() {
+            const canvas = document.querySelector('#qrcode-canvas canvas');
+            const img = document.querySelector('#qrcode-canvas img');
+            let dataUrl = '';
+
+            if (canvas) {
+                dataUrl = canvas.toDataURL('image/png');
+            } else if (img) {
+                dataUrl = img.src;
+            }
+
+            if (dataUrl) {
+                const link = document.createElement('a');
+                const nomeArquivo = `QRCode_Rastreabilidade_${loteAtual.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+                link.download = nomeArquivo;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                mostrarToast(`Download iniciado: ${nomeArquivo}`);
+            }
+        }
+
+        // Atualiza links diretos de WhatsApp do SAC com o lote ativo
+        function atualizarLinksWhatsAppSAC(lote) {
+            const msgDireta = encodeURIComponent(`Olá, gostaria de atendimento do SAC da Queijaria Sabor do Campo referente ao Queijo Colonial Amanteigado (Lote ${lote}).`);
+            const urlWa = `https://wa.me/5554999518994?text=${msgDireta}`;
+
+            const btnDireto = document.getElementById('btn-whatsapp-direto');
+            const btnFlutuante = document.getElementById('btn-whatsapp-flutuante');
+            if (btnDireto) btnDireto.href = urlWa;
+            if (btnFlutuante) btnFlutuante.href = urlWa;
+        }
+
+        // Copia o telefone oficial do SAC para a área de transferência
+        function copiarTelefoneSAC() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '(54) 99951-8994';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                mostrarToast('Telefone SAC (54) 99951-8994 copiado!');
+            } catch (err) {
+                mostrarToast('Número SAC: (54) 99951-8994', 'aviso');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Registra a reclamação/manifestação no SAC e gera protocolo único
+        function registrarReclamacaoSAC(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('sac-nome').value.trim();
+            const telefone = document.getElementById('sac-telefone').value.trim();
+            const lote = document.getElementById('sac-lote').value.trim().toUpperCase();
+            const tipo = document.getElementById('sac-tipo').value;
+            const local = document.getElementById('sac-local').value.trim();
+            const descricao = document.getElementById('sac-descricao').value.trim();
+
+            // Gera código de protocolo único (ex: #SAC-2026-4821)
+            const numeroAleatorio = Math.floor(1000 + Math.random() * 9000);
+            const protocolo = `#SAC-2026-${numeroAleatorio}`;
+
+            // Preenche resumo visual
+            document.getElementById('sac-protocolo-badge').textContent = protocolo;
+            document.getElementById('resumo-sac-nome').textContent = `${nome} (${telefone})`;
+            document.getElementById('resumo-sac-lote').textContent = lote;
+            document.getElementById('resumo-sac-tipo').textContent = tipo;
+            document.getElementById('resumo-sac-descricao').textContent = descricao;
+
+            const localWrap = document.getElementById('resumo-sac-local-wrap');
+            if (local) {
+                document.getElementById('resumo-sac-local').textContent = local;
+                localWrap.classList.remove('hidden');
+            } else {
+                localWrap.classList.add('hidden');
+            }
+
+            // Monta mensagem formatada para envio via WhatsApp (54) 99951-8994
+            const linhasMensagem = [
+                `*ATENDIMENTO SAC - QUEIJARIA SABOR DO CAMPO*`,
+                `*Protocolo:* ${protocolo}`,
+                `*Produto:* Queijo Colonial Amanteigado`,
+                `*Lote:* ${lote}`,
+                `*Tipo:* ${tipo}`,
+                `*Consumidor:* ${nome} (${telefone})`,
+                local ? `*Local da Compra:* ${local}` : null,
+                `*Relato:* ${descricao}`
+            ].filter(Boolean).join('\n');
+
+            const urlProtocoloWa = `https://wa.me/5554999518994?text=${encodeURIComponent(linhasMensagem)}`;
+            document.getElementById('btn-enviar-protocolo-wa').href = urlProtocoloWa;
+
+            // Alterna visualização entre formulário e cartão de confirmação
+            document.getElementById('form-sac').classList.add('hidden');
+            document.getElementById('sac-confirmacao').classList.remove('hidden');
+
+            mostrarToast(`Protocolo ${protocolo} gerado com sucesso!`);
+        }
+
+        // Reseta formulário para registrar nova manifestação
+        function novoAtendimentoSAC() {
+            document.getElementById('form-sac').reset();
+            document.getElementById('sac-lote').value = loteAtual;
+            document.getElementById('sac-confirmacao').classList.add('hidden');
+            document.getElementById('form-sac').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
